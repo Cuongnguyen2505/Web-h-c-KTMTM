@@ -57,3 +57,137 @@
 .reg-flash {
   animation: flash-update 1.2s ease-out;
 }
+
+/* ===========================
+   LIGHT MODE THEME OVERRIDES
+   =========================== */
+html.light,
+html.light body,
+html.light #root {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.light .katex {
+  color: #0f172a;
+}
+
+/* Surface backgrounds */
+html.light [class~="bg-[#0B0F19]"],
+html.light [class~="bg-[#0B0F19]/60"],
+html.light [class~="bg-[#0B0F19]/40"] {
+  background-color: #f1f5f9;
+}
+html.light [class~="bg-[#111827]"],
+html.light [class~="bg-[#111827]/50"],
+html.light [class~="bg-[#111827]/70"],
+html.light [class~="bg-[#111827]/80"],
+html.light [class~="bg-[#111827]/85"],
+html.light [class~="bg-[#111827]/92"] {
+  background-color: #ffffff;
+}
+html.light [class~="bg-[#111827]/85"],
+html.light [class~="bg-[#111827]/80"],
+html.light [class~="bg-[#111827]/92"] {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+html.light [class~="bg-[#111827]/70"] {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Borders */
+html.light [class~="border-[#1F2937]"],
+html.light [class~="border-[#1F2937]/60"],
+html.light [class~="divide-[#1F2937]"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #cbd5e1;
+}
+
+/* Resizer handle */
+html.light .pane-resizer {
+  background-color: #cbd5e1;
+}
+html.light .pane-resizer:hover {
+  background-color: #0284c7;
+}
+
+/* Neutral text colors */
+html.light .text-white,
+html.light .text-slate-100 {
+  color: #0f172a;
+}
+html.light .text-slate-200 {
+  color: #1e293b;
+}
+html.light .text-slate-300 {
+  color: #334155;
+}
+html.light .text-slate-400 {
+  color: #475569;
+}
+html.light .text-slate-500 {
+  color: #64748b;
+}
+html.light .text-slate-700 {
+  color: #94a3b8;
+}
+
+/* Semantic accent text tuned for readability on light surfaces */
+html.light [class~="text-[#67E8F9]"] {
+  color: #0369a1;
+}
+html.light [class~="text-[#06B6D4]"] {
+  color: #0284c7;
+}
+html.light [class~="text-[#FCD34D]"] {
+  color: #b45309;
+}
+html.light [class~="text-[#F59E0B]"] {
+  color: #d97706;
+}
+html.light [class~="text-[#6EE7B7]"] {
+  color: #047857;
+}
+html.light [class~="text-[#10B981]"] {
+  color: #059669;
+}
+html.light [class~="text-[#FCA5A5]"] {
+  color: #b91c1c;
+}
+html.light [class~="text-[#EF4444]"] {
+  color: #dc2626;
+}
+
+/* Subtle hover states in light mode */
+html.light .hover\:bg-slate-800\/40:hover,
+html.light .hover\:bg-slate-800:hover {
+  background-color: #e2e8f0;
+}
+html.light .hover\:text-white:hover,
+html.light .hover\:text-slate-200:hover {
+  color: #0f172a;
+}
+
+@keyframes flash-update-light {
+  0% {
+    background-color: rgba(2, 132, 199, 0.25);
+    border-color: #0284c7;
+  }
+  100% {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-color: #cbd5e1;
+  }
+}
+
+html.light .reg-flash {
+  animation: flash-update-light 1.2s ease-out;
+}

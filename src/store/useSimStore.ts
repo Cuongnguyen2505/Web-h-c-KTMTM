@@ -58,6 +58,7 @@ export interface SimStoreState {
   activeChapter: number;
   leftTab: 'lesson' | 'regs' | 'quiz';
   quizOpen: boolean;
+  theme: 'dark' | 'light';
 
   // Global Playback
   isPlaying: boolean;
@@ -103,6 +104,8 @@ export interface SimStoreState {
   setChapter: (ch: number) => void;
   setLeftTab: (tab: 'lesson' | 'regs' | 'quiz') => void;
   setQuizOpen: (open: boolean) => void;
+  setTheme: (theme: 'dark' | 'light') => void;
+  toggleTheme: () => void;
   setCameraPreset: (preset: CameraTarget) => void;
   setHoveredBlock: (info: TooltipInfo | null) => void;
   setSelectedBlock: (info: TooltipInfo | null) => void;
@@ -152,6 +155,16 @@ export function getActiveCachePreset(presetId: string) {
 }
 
 const QUIZ_STORAGE_KEY = 'riscv-3d-quiz-answers';
+const THEME_STORAGE_KEY = 'riscv-3d-theme';
+
+function loadSavedTheme(): 'dark' | 'light' {
+  try {
+    const raw = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return raw === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
 
 function loadSavedQuizAnswers(): Record<number, number> {
   try {
@@ -167,6 +180,7 @@ export const useSimStore = create<SimStoreState>((set, get) => ({
   activeChapter: 5,
   leftTab: 'lesson',
   quizOpen: false,
+  theme: loadSavedTheme(),
 
   isPlaying: false,
   speed: 1,
@@ -243,6 +257,23 @@ export const useSimStore = create<SimStoreState>((set, get) => ({
 
   setLeftTab: (tab) => set({ leftTab: tab }),
   setQuizOpen: (open) => set({ quizOpen: open, isPlaying: open ? false : get().isPlaying }),
+  setTheme: (theme) => {
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // ignore
+    }
+    set({ theme });
+  },
+  toggleTheme: () => {
+    const next = get().theme === 'dark' ? 'light' : 'dark';
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // ignore
+    }
+    set({ theme: next });
+  },
 
   setCameraPreset: (preset) =>
     set((s) => ({ cameraPreset: preset, cameraVersion: s.cameraVersion + 1 })),

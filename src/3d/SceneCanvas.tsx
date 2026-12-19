@@ -45,9 +45,12 @@ function CameraRig() {
       ref={controlsRef}
       makeDefault
       enableDamping
-      dampingFactor={0.07}
-      minDistance={3.5}
-      maxDistance={28}
+      dampingFactor={0.08}
+      enablePan
+      panSpeed={0.6}
+      zoomSpeed={0.35}
+      minDistance={6}
+      maxDistance={22}
       maxPolarAngle={Math.PI / 2 - 0.03}
       onStart={() => {
         transitioning.current = false;
@@ -74,6 +77,10 @@ function ActiveScene() {
 
 export function SceneCanvas() {
   const setSelectedBlock = useSimStore((s) => s.setSelectedBlock);
+  const theme = useSimStore((s) => s.theme);
+  const isLight = theme === 'light';
+
+  const bgColor = isLight ? '#EEF2F6' : '#0B0F19';
 
   return (
     <Canvas
@@ -82,23 +89,27 @@ export function SceneCanvas() {
       onPointerMissed={() => setSelectedBlock(null)}
       className="w-full h-full"
     >
-      <color attach="background" args={['#0B0F19']} />
-      <fog attach="fog" args={['#0B0F19', 20, 48]} />
+      <color attach="background" args={[bgColor]} />
+      <fog attach="fog" args={[bgColor, 20, 48]} />
 
-      <ambientLight intensity={0.65} color="#cbd5e1" />
-      <directionalLight position={[10, 16, 10]} intensity={1.25} color="#f8fafc" />
-      <pointLight position={[-10, 8, -8]} intensity={0.8} color="#06B6D4" />
-      <pointLight position={[10, 6, 8]} intensity={0.6} color="#F59E0B" />
+      <ambientLight intensity={isLight ? 0.9 : 0.65} color={isLight ? '#f8fafc' : '#cbd5e1'} />
+      <directionalLight
+        position={[10, 16, 10]}
+        intensity={isLight ? 1.4 : 1.25}
+        color={isLight ? '#ffffff' : '#f8fafc'}
+      />
+      <pointLight position={[-10, 8, -8]} intensity={isLight ? 0.55 : 0.8} color="#06B6D4" />
+      <pointLight position={[10, 6, 8]} intensity={isLight ? 0.45 : 0.6} color="#F59E0B" />
 
       <Grid
         position={[0, -0.55, 0]}
         args={[40, 40]}
         cellSize={1}
         cellThickness={0.5}
-        cellColor="#1e293b"
+        cellColor={isLight ? '#cbd5e1' : '#1e293b'}
         sectionSize={4}
         sectionThickness={1}
-        sectionColor="#334155"
+        sectionColor={isLight ? '#94a3b8' : '#334155'}
         fadeDistance={30}
         fadeStrength={1.2}
       />
@@ -111,3 +122,5 @@ export function SceneCanvas() {
     </Canvas>
   );
 }
+
+
